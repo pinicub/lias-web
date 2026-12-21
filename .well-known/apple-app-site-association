@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["7XS5Z236KQ.com.pinicub.wineapp"],
+        "components": [{ "/": "/wine/*", "comment": "A shared wine, in the App Store / TestFlight app" }]
+      },
+      {
+        "appIDs": ["7XS5Z236KQ.com.pinicub.wineapp.dev"],
+        "components": [{ "/": "/beta/wine/*", "comment": "A shared wine, in Lias β (its catalog has other ids)" }]
+      }
+    ]
+  }
+}

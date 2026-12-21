@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lias</title>
+  <meta name="description" content="Tu bodega y tu historial de vinos. Your cellar and wine history.">
+  <meta name="theme-color" content="#031a1c">
+  <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/FrauncesSoft-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js"></script>
+  <script src="/lees.js" defer></script>
+  <script>
+    // GitHub Pages answers every unknown path with this page. A shared wine link
+    // (/wine/<id>, /beta/wine/<id>) opens the app when it's installed; without it, it goes to the home.
+    if (/^\/(beta\/)?wine\//.test(location.pathname)) location.replace('/');
+  </script>
+</head>
+<body class="home">
+  <main>
+    <div class="mark">
+      <canvas data-lees role="img" aria-label="Lias"></canvas>
+    </div>
+    <h1 class="wordmark">Lias</h1>
+    <p class="tagline">
+      <span data-l="es">Esta página no existe. <a href="/">Ir al inicio</a></span>
+      <span data-l="en" lang="en">This page doesn't exist. <a href="/">Go home</a></span>
+    </p>
+  </main>
+  <footer class="foot">
+    <nav class="foot__links" aria-label="Lias">
+      <a href="mailto:support@liaswine.com"><span data-l="es">Support</span><span data-l="en" lang="en">Support</span></a>
+      <a href="/privacy/"><span data-l="es">Privacidad</span><span data-l="en" lang="en">Privacy</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+    <p class="foot__copy">© 2026 Lias</p>
+  </footer>
+</body>
+</html>
