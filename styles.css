@@ -96,16 +96,30 @@ a:focus-visible { outline: 2px solid var(--lime); outline-offset: 0.2em; border-
 .foot nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 
 /* Reading pages (privacy) */
-.page-head,
+:root:has(.page) { scroll-padding-top: 6rem; }
 .page main {
   width: min(100% - 2 * var(--gutter), 42rem);
   margin-inline: auto;
 }
+
+/* Sticky header, full width; its content lines up with the text column. */
 .page-head {
-  padding-block: 1.5rem;
-  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem max(var(--gutter), (100% - 42rem) / 2);
+  background: rgb(3 26 28 / 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, padding 0.3s ease;
 }
-.page-head a {
+.page-head.is-stuck { border-bottom-color: var(--rule); padding-block: 0.6rem; }
+.page-head__home {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -115,7 +129,22 @@ a:focus-visible { outline: 2px solid var(--lime); outline-offset: 0.2em; border-
   letter-spacing: -0.02em;
   text-decoration: none;
 }
-.page-head .mark { width: 2.75rem; }
+.page-head nav { display: flex; gap: 1.1rem; font-size: 0.9375rem; }
+.page-head nav a { color: var(--cream-soft); text-decoration: none; }
+.page-head nav a:hover,
+.page-head nav a[aria-current] { color: var(--cream); }
+.page-head nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--lime); }
+
+/* The mark bounces a little while it is being stirred (--stir comes from lees.js). */
+.page-head .mark {
+  width: 2.75rem;
+  transform: scale(calc(1 + var(--stir, 0) * 0.22)) rotate(calc(var(--stir, 0) * 8deg));
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-head .mark { transform: none; }
+  .page-head { transition: none; }
+}
 
 .page main { padding-block: 2.5rem 4rem; overflow-wrap: anywhere; }
 .page h1,
@@ -133,6 +162,5 @@ a:focus-visible { outline: 2px solid var(--lime); outline-offset: 0.2em; border-
 .page h3 + ul { margin-top: 0; }
 .page strong { font-weight: 600; }
 .page li + li { margin-top: 0.4rem; }
-.page main > nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
 .page section { margin-top: 3rem; }
 .page section + section { border-top: 1px solid var(--rule); padding-top: 1.5rem; }

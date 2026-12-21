@@ -12,14 +12,14 @@
 </head>
 <body class="page">
   <header class="page-head">
-    <a href="/">
-      <span class="mark" aria-hidden="true"><canvas data-lees data-speed="0.4"></canvas></span>
+    <a class="page-head__home" href="/">
+      <span class="mark" aria-hidden="true"><canvas data-lees data-speed="0.4" data-scroll></canvas></span>
       Lias
     </a>
+    <nav aria-label="Idioma / Language"><a href="#es">Español</a> <a href="#en" lang="en">English</a></nav>
   </header>
   <main>
 <h1>Política de privacidad <span lang="en">/ Privacy policy</span></h1>
-<nav aria-label="Idioma / Language"><a href="#es">Español</a> <a href="#en" lang="en">English</a></nav>
 <section id="es" lang="es" aria-labelledby="heading-es">
 <h2 id="heading-es">Español</h2>
 <p><strong>Última actualización:</strong> 20 de diciembre de 2026</p>
@@ -93,5 +93,21 @@
 <p>Jorge, the developer of Lias, is the data controller. For privacy questions, you can email <a href="mailto:support@liaswine.com">support@liaswine.com</a>.</p>
 </section>
   </main>
+  <script>
+    // Sticky header: a rule once the page has scrolled, and the language you are reading marked.
+    const head = document.querySelector('.page-head');
+    const onScroll = () => head.classList.toggle('is-stuck', window.scrollY > 4);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const links = head.querySelectorAll('nav a');
+    const reading = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        links.forEach((a) => a.toggleAttribute('aria-current', a.hash === '#' + entry.target.id));
+      }
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('main section[id]').forEach((section) => reading.observe(section));
+  </script>
 </body>
 </html>

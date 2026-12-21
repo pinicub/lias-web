@@ -1,7 +1,8 @@
 // The Lias mark: blurred, warped rings in the app icon's colours, drawn with one
 // WebGL fragment shader. The motion borrows from bâtonnage (stirring the lees):
 // the centre twists further than the rim, the rings coil one way, settle and
-// coil back. Moving the pointer across the mark stirs it a little more.
+// coil back. Moving the pointer across the mark stirs it a little more, and with
+// data-scroll so does scrolling the page.
 // No dependencies. Every <canvas data-lees> on the page gets its own instance.
 
 const VERTEX = `
@@ -159,10 +160,12 @@ function mount(canvas) {
     state.time += dt * speed;
     const t = state.time;
     const target = 2.4 * Math.sin(t * 0.52) * (0.6 + 0.4 * Math.sin(t * 0.17));
-    const accel = (target - state.twist) * 1.6 - state.velocity * 1.3;
+    const accel = (target - state.twist) * 1.6 - state.velocity * 1.8;
     state.velocity += accel * dt;
     state.twist += state.velocity * dt;
     state.drift += Math.abs(state.velocity) * dt * 0.08 + dt * 0.01;
+    // How hard it is being stirred right now, 0…1, for CSS (a little bounce on the mark).
+    canvas.parentElement.style.setProperty('--stir', Math.min(Math.abs(state.velocity) / 6, 1).toFixed(3));
   }
 
   function loop(now) {
@@ -202,6 +205,17 @@ function mount(canvas) {
     previous = { x, y };
   });
   canvas.addEventListener('pointerleave', () => { previous = null; });
+
+  // Stirring by scrolling (data-scroll): down turns one way, up the other; it settles when you stop.
+  if ('scroll' in canvas.dataset) {
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const dy = window.scrollY - lastY;
+      lastY = window.scrollY;
+      state.velocity += Math.max(-0.8, Math.min(0.8, dy * 0.012));
+      state.velocity = Math.max(-6, Math.min(6, state.velocity));
+    }, { passive: true });
+  }
 
   new IntersectionObserver(([entry]) => {
     state.visible = entry.isIntersecting;
