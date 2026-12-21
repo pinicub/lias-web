@@ -10,25 +10,32 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/FrauncesSoft-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js"></script>
   <script src="/lees.js" defer></script>
 </head>
 <body class="home">
   <main>
     <div class="mark">
-      <canvas data-lees role="img" aria-label="Logo de Lias"></canvas>
+      <canvas data-lees role="img" aria-label="Lias"></canvas>
     </div>
     <h1 class="wordmark">Lias</h1>
     <p class="tagline">
-      Tu bodega y tu historial de vinos
-      <span lang="en">Your cellar and your wine history</span>
+      <span data-l="es">Tu bodega y tu historial de vinos</span>
+      <span data-l="en" lang="en">Your cellar and your wine history</span>
     </p>
   </main>
   <footer class="foot">
-    <nav aria-label="Enlaces">
-      <a href="/privacy/">Política de privacidad <span lang="en">· Privacy policy</span></a>
+    <nav class="foot__links" aria-label="Lias">
+      <a href="/privacy/"><span data-l="es">Privacidad</span><span data-l="en" lang="en">Privacy</span></a>
       <a href="mailto:support@liaswine.com">support@liaswine.com</a>
     </nav>
-    <span>© 2026 Lias</span>
+    <div class="foot__end">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+        <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <span>© 2026 Lias</span>
+    </div>
   </footer>
 </body>
 </html>

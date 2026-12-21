@@ -137,6 +137,8 @@ function mount(canvas) {
   // Slower marks (the small one in the privacy header) set data-speed below 1.
   const speed = parseFloat(canvas.dataset.speed || '1');
   const state = { time: 7, twist: 0, velocity: 0, drift: 0, visible: true, frame: 0, last: 0 };
+  const follows = 'scroll' in canvas.dataset;
+  const scroll = { target: window.scrollY, eased: window.scrollY, push: 0 };
 
   function resize() {
     const size = canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2);
@@ -164,8 +166,21 @@ function mount(canvas) {
     state.velocity += accel * dt;
     state.twist += state.velocity * dt;
     state.drift += Math.abs(state.velocity) * dt * 0.08 + dt * 0.01;
-    // How hard it is being stirred right now, 0…1, for CSS (a little bounce on the mark).
-    canvas.parentElement.style.setProperty('--stir', Math.min(Math.abs(state.velocity) / 6, 1).toFixed(3));
+    if (follows) stirWithScroll(dt);
+  }
+
+  // Bâtonnage on scroll (data-scroll). The stick lags behind the page: an eased copy of
+  // the scroll position catches up over about half a second. Its speed stirs the lees
+  // (a soft push on the twist) and turns the whole mark, like the bâton going round.
+  function stirWithScroll(dt) {
+    const before = scroll.eased;
+    scroll.eased += (scroll.target - scroll.eased) * (1 - Math.exp(-dt * 3.2));
+    const speedPx = (scroll.eased - before) / Math.max(dt, 1e-3); // px per second, already smoothed
+    scroll.push += (Math.min(Math.abs(speedPx) / 1800, 1) - scroll.push) * (1 - Math.exp(-dt * 4));
+    state.velocity += Math.max(-1, Math.min(1, speedPx / 1500)) * dt * 6;
+    const mark = canvas.parentElement;
+    mark.style.setProperty('--spin', `${(scroll.eased * 0.06).toFixed(2)}deg`);
+    mark.style.setProperty('--stir', scroll.push.toFixed(3));
   }
 
   function loop(now) {
@@ -206,15 +221,8 @@ function mount(canvas) {
   });
   canvas.addEventListener('pointerleave', () => { previous = null; });
 
-  // Stirring by scrolling (data-scroll): down turns one way, up the other; it settles when you stop.
-  if ('scroll' in canvas.dataset) {
-    let lastY = window.scrollY;
-    window.addEventListener('scroll', () => {
-      const dy = window.scrollY - lastY;
-      lastY = window.scrollY;
-      state.velocity += Math.max(-0.8, Math.min(0.8, dy * 0.012));
-      state.velocity = Math.max(-6, Math.min(6, state.velocity));
-    }, { passive: true });
+  if (follows) {
+    window.addEventListener('scroll', () => { scroll.target = window.scrollY; }, { passive: true });
   }
 
   new IntersectionObserver(([entry]) => {
