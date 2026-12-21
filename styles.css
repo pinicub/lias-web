@@ -268,3 +268,8 @@ html:not([data-lang]) .page section + section { margin-top: 6rem; }
   .page section > h3 { grid-column: 1; align-self: start; margin: 3rem 0 0; }
   .page section > h3 + * { margin-top: 3rem; }
 }
+
+/* 404.html: a shared wine link (/wine/<id>) or a page that doesn't exist. */
+html[data-page='wine'] [data-page='missing'],
+html[data-page='missing'] [data-page='wine'] { display: none; }
+.tagline p { margin: 0 0 0.6em; max-width: 32rem; }
