@@ -58,10 +58,10 @@ void main() {
 
   // Stir: the centre turns further than the rim, so the warp below gets sheared into a spiral.
   float falloff = 1.0 - smoothstep(0.0, 1.0, r);
-  vec2 q = rotate(p, uTwist * falloff * falloff + uTime * 0.04);
+  vec2 q = rotate(p, uTwist * falloff * falloff + uTime * 0.025);
 
   // Lees: low-frequency noise that pushes the rings off-round, lifted by the stirring.
-  vec2 lift = vec2(uTime * 0.03, -uDrift);
+  vec2 lift = vec2(uTime * 0.018, -uDrift);
   vec2 warp = vec2(noise(q * 1.5 + lift), noise(q * 1.5 + vec2(5.2, 1.3) - lift)) - 0.5;
   warp += 0.5 * (vec2(noise(q * 3.1 - lift * 1.7 + 9.0), noise(q * 3.1 + lift * 1.3 + 3.0)) - 0.5);
   vec2 w = q + warp * 0.17;
@@ -84,7 +84,7 @@ void main() {
   col = mix(col, CREAM, smoothstep(0.55, 1.0, heat) * smoothstep(0.55, 0.85, rw) * 0.9);
 
   // Grain, then fade into the page at the rim.
-  col += (hash(floor(vUv * uRes) + fract(uTime) * 61.0) - 0.5) * 0.05;
+  col += (hash(floor(vUv * uRes)) - 0.5) * 0.045; // still grain: no flicker
   float alpha = 1.0 - smoothstep(0.84, 1.0, r);
   gl_FragColor = vec4(col * alpha, alpha);
 }`;
@@ -161,11 +161,11 @@ function mount(canvas) {
   function step(dt) {
     state.time += dt * speed;
     const t = state.time;
-    const target = 2.4 * Math.sin(t * 0.52) * (0.6 + 0.4 * Math.sin(t * 0.17));
-    const accel = (target - state.twist) * 1.6 - state.velocity * 1.8;
+    const target = 1.7 * Math.sin(t * 0.3) * (0.65 + 0.35 * Math.sin(t * 0.11));
+    const accel = (target - state.twist) * 0.8 - state.velocity * 1.6; // soft spring, no overshoot
     state.velocity += accel * dt;
     state.twist += state.velocity * dt;
-    state.drift += Math.abs(state.velocity) * dt * 0.08 + dt * 0.01;
+    state.drift += Math.abs(state.velocity) * dt * 0.05 + dt * 0.006;
     if (follows) stirWithScroll(dt);
   }
 
@@ -174,10 +174,10 @@ function mount(canvas) {
   // (a soft push on the twist) and turns the whole mark, like the bâton going round.
   function stirWithScroll(dt) {
     const before = scroll.eased;
-    scroll.eased += (scroll.target - scroll.eased) * (1 - Math.exp(-dt * 3.2));
+    scroll.eased += (scroll.target - scroll.eased) * (1 - Math.exp(-dt * 2.4));
     const speedPx = (scroll.eased - before) / Math.max(dt, 1e-3); // px per second, already smoothed
     scroll.push += (Math.min(Math.abs(speedPx) / 1800, 1) - scroll.push) * (1 - Math.exp(-dt * 4));
-    state.velocity += Math.max(-1, Math.min(1, speedPx / 1500)) * dt * 6;
+    state.velocity += Math.max(-1, Math.min(1, speedPx / 1500)) * dt * 3.5;
     const mark = canvas.parentElement;
     mark.style.setProperty('--spin', `${(scroll.eased * 0.06).toFixed(2)}deg`);
     mark.style.setProperty('--stir', scroll.push.toFixed(3));
@@ -215,7 +215,7 @@ function mount(canvas) {
       const dx = x - previous.x;
       const dy = y - previous.y;
       const cross = x * dy - y * dx; // > 0 when moving anticlockwise
-      state.velocity += Math.max(-1, Math.min(1, cross * 60)) * 1.2;
+      state.velocity += Math.max(-1, Math.min(1, cross * 60)) * 0.45;
     }
     previous = { x, y };
   });

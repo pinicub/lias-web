@@ -73,9 +73,9 @@ html[data-lang='en'] [data-l='es'] { display: none !important; }
   padding: var(--gutter) var(--gutter) 5rem;
   text-align: center;
 }
-.home .mark { width: min(58vmin, 34rem); }
+.home .mark { width: min(42vmin, 24rem); }
 @media (max-aspect-ratio: 3/4) {
-  .home .mark { width: min(84vw, 34rem); }
+  .home .mark { width: min(62vw, 24rem); }
 }
 .wordmark {
   font-family: var(--serif);
@@ -88,15 +88,17 @@ html[data-lang='en'] [data-l='es'] { display: none !important; }
 .tagline { margin: 0; color: var(--cream-soft); }
 .tagline span { display: block; }
 
-/* Footer: small type pinned to the bottom corners, the page fading out beneath it. */
+/* Footer: small type pinned to the bottom corners, the page fading out beneath it.
+   The same grid in both languages: things that never change (email, ES · EN) sit
+   at the edges, and the text that changes length is anchored to them. */
 .foot {
   position: fixed;
   inset: auto 0 0;
   z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: 'links copy lang';
+  align-items: baseline;
   gap: 0.5rem 1.5rem;
   padding: 3rem var(--gutter) 1.25rem;
   font-size: 0.75rem;
@@ -107,11 +109,20 @@ html[data-lang='en'] [data-l='es'] { display: none !important; }
   background: linear-gradient(to top, var(--bg) 45%, rgb(3 26 28 / 0));
   pointer-events: none;
 }
+.foot__links { grid-area: links; }
+.foot__copy { grid-area: copy; margin: 0; text-align: right; }
+.foot .lang { grid-area: lang; }
+@media (max-width: 640px) {
+  .foot {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'links lang' 'copy copy';
+  }
+  .foot__copy { text-align: left; }
+}
 .foot > * { pointer-events: auto; }
 .foot a { text-decoration: none; }
 .foot a:hover { color: var(--cream); }
-.foot__links,
-.foot__end { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1.25rem; }
+.foot__links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1.25rem; }
 .lang { display: inline-flex; gap: 0.15rem; }
 .lang button {
   font: inherit;
@@ -244,7 +255,8 @@ html[data-lang] .page h2 {
 }
 .page li + li { margin-top: 0.9rem; }
 
-.page section + section { margin-top: 6rem; }
+/* Only when both languages show (no JavaScript): the hidden one must not push the other down. */
+html:not([data-lang]) .page section + section { margin-top: 6rem; }
 
 /* Wide screens: labels on the left, text on the right. */
 @media (min-width: 760px) {
@@ -256,6 +268,6 @@ html[data-lang] .page h2 {
   .page section > * { grid-column: 2; }
   .page section > h2,
   .page section > h2 + p { grid-column: 1 / -1; }
-  .page section > h3 { grid-column: 1; margin: 3rem 0 0; }
+  .page section > h3 { grid-column: 1; align-self: start; margin: 3rem 0 0; }
   .page section > h3 + * { margin-top: 3rem; }
 }
