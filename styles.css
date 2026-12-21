@@ -88,41 +88,38 @@ html[data-lang='en'] [data-l='es'] { display: none !important; }
 .tagline { margin: 0; color: var(--cream-soft); }
 .tagline span { display: block; }
 
-/* Footer: small type pinned to the bottom corners, the page fading out beneath it.
-   The same grid in both languages: things that never change (email, ES · EN) sit
-   at the edges, and the text that changes length is anchored to them. */
+/* Footer: the same content on every page, one line, pinned to the bottom with a fixed
+   height so it sits on exactly the same pixels everywhere. The page fades out beneath it.
+   Links on the left; © and ES · EN on the right, the toggle always at the edge. */
 .foot {
+  --foot-row: 1.5rem;
   position: fixed;
   inset: auto 0 0;
   z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
-  grid-template-areas: 'links copy lang';
-  align-items: baseline;
-  gap: 0.5rem 1.5rem;
+  align-items: center;
+  gap: 1.5rem;
+  height: calc(var(--foot-row) + 4.25rem);
   padding: 3rem var(--gutter) 1.25rem;
   font-size: 0.75rem;
   font-weight: 500;
-  line-height: 1.35;
+  line-height: var(--foot-row);
   letter-spacing: 0.02em;
+  white-space: nowrap;
   color: var(--cream-soft);
   background: linear-gradient(to top, var(--bg) 45%, rgb(3 26 28 / 0));
   pointer-events: none;
 }
-.foot__links { grid-area: links; }
-.foot__copy { grid-area: copy; margin: 0; text-align: right; }
-.foot .lang { grid-area: lang; }
-@media (max-width: 640px) {
-  .foot {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: 'links lang' 'copy copy';
-  }
-  .foot__copy { text-align: left; }
-}
 .foot > * { pointer-events: auto; }
 .foot a { text-decoration: none; }
 .foot a:hover { color: var(--cream); }
-.foot__links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1.25rem; }
+.foot__links { display: flex; gap: 1.25rem; min-width: 0; }
+.foot .foot__copy { margin: 0; }
+@media (max-width: 480px) {
+  .foot { gap: 1rem; }
+  .foot__links { gap: 1rem; }
+}
 .lang { display: inline-flex; gap: 0.15rem; }
 .lang button {
   font: inherit;
@@ -130,7 +127,9 @@ html[data-lang='en'] [data-l='es'] { display: none !important; }
   color: inherit;
   background: none;
   border: 0;
-  padding: 0.1rem 0.3rem;
+  height: var(--foot-row);
+  padding: 0 0.45rem;
+  line-height: var(--foot-row);
   border-radius: 999px;
   cursor: pointer;
   transition: color 0.3s ease, background-color 0.3s ease;
@@ -232,8 +231,8 @@ html[data-lang] .page h2 {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.page p { margin: 0 0 1em; }
-.page strong { font-weight: 600; }
+.page main p { margin: 0 0 1em; }
+.page main strong { font-weight: 600; }
 .page section > h2 + p {
   margin: 0.9rem 0 3rem;
   font-size: 0.75rem;
@@ -244,14 +243,21 @@ html[data-lang] .page h2 {
 .page section > h2 + p strong { font-weight: 500; }
 .page h3 { font-size: inherit; font-weight: 600; line-height: inherit; margin: 3rem 0 0.5rem; }
 
-/* Lists sit in a soft card, like a note set apart. */
+/* Lists sit in a callout: its own tone, clearly lighter than the page, a hairline that
+   catches the light along the top, and a faint lime glow from one corner, inside the
+   card (not a blurry halo around it). */
 .page ul {
   list-style: none;
   margin: 0 0 1em;
-  padding: 1.25rem 1.5rem;
+  padding: 1.5rem 1.75rem;
   border-radius: 1.25rem;
-  background: rgb(243 231 196 / 0.045);
-  box-shadow: 0 0 80px rgb(11 91 80 / 0.25);
+  background:
+    radial-gradient(120% 85% at 0% 0%, rgb(163 209 63 / 0.09), transparent 60%),
+    linear-gradient(180deg, #133635, #0e2c2b);
+  box-shadow:
+    inset 0 1px 0 rgb(243 231 196 / 0.12),
+    inset 0 0 0 1px rgb(243 231 196 / 0.05),
+    0 28px 50px -30px rgb(0 0 0 / 0.65);
 }
 .page li + li { margin-top: 0.9rem; }
 
