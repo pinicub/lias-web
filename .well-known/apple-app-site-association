@@ -3,11 +3,17 @@
     "details": [
       {
         "appIDs": ["7XS5Z236KQ.com.pinicub.wineapp"],
-        "components": [{ "/": "/wine/*", "comment": "A shared wine, in the App Store / TestFlight app" }]
+        "components": [
+          { "/": "/w/*", "comment": "A shared wine, in the App Store / TestFlight app" },
+          { "/": "/wine/*", "comment": "The first shared wine links, with the whole id" }
+        ]
       },
       {
         "appIDs": ["7XS5Z236KQ.com.pinicub.wineapp.dev"],
-        "components": [{ "/": "/beta/wine/*", "comment": "A shared wine, in Lias β (its catalog has other ids)" }]
+        "components": [
+          { "/": "/beta/w/*", "comment": "A shared wine, in Lias β (its catalog has other ids)" },
+          { "/": "/beta/wine/*", "comment": "The first shared wine links of Lias β" }
+        ]
       }
     ]
   }

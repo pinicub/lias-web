@@ -15,8 +15,9 @@
   <script src="/lees.js" defer></script>
   <script>
     // GitHub Pages answers every unknown path with this page. A shared wine link
-    // (/wine/<id>, /beta/wine/<id>) opens the app when it's installed; without it, it goes to the home.
-    if (/^\/(beta\/)?wine\//.test(location.pathname)) location.replace('/');
+    // (/w/<code>, /beta/w/<code>, and the first /wine/<id>) opens the app when it's installed;
+    // without it, it goes to the home.
+    if (/^\/(beta\/)?(w|wine)\//.test(location.pathname)) location.replace('/');
   </script>
 </head>
 <body class="home">
