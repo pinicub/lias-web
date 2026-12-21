@@ -1,17 +1,26 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-title-es="Política de privacidad · Lias" data-title-en="Privacy policy · Lias">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Política de privacidad · Privacy policy · Lias</title>
+  <meta name="theme-color" content="#031a1c">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js"></script>
+  <script src="/lees.js" defer></script>
 </head>
-<body>
-  <header><a href="/">Lias</a></header>
+<body class="page">
+  <header class="pill-bar">
+    <a class="pill pill--home" href="/">
+      <span class="mark" aria-hidden="true"><canvas data-lees data-speed="0.4" data-scroll></canvas></span>
+      <span>Lias</span>
+    </a>
+  </header>
   <main>
-<h1>Política de privacidad <span lang="en">/ Privacy policy</span></h1>
-<nav aria-label="Idioma / Language"><a href="#es">Español</a> <a href="#en" lang="en">English</a></nav>
-<section id="es" lang="es" aria-labelledby="heading-es">
+<h1><span data-l="es">Política de privacidad</span> <span data-l="en" lang="en">Privacy policy</span></h1>
+<section id="es" data-l="es" lang="es" aria-labelledby="heading-es">
 <h2 id="heading-es">Español</h2>
 <p><strong>Última actualización:</strong> 20 de diciembre de 2026</p>
 <p>Lias es una app para guardar tu bodega (los vinos que tienes) y tu historial (los vinos que te has bebido). Esta política explica qué datos guardamos, para qué y cómo puedes borrarlos.</p>
@@ -47,7 +56,7 @@
 <h3>Contacto de privacidad</h3>
 <p>Jorge, desarrollador de Lias, es el responsable del tratamiento. Para consultas de privacidad, puedes escribir a <a href="mailto:support@liaswine.com">support@liaswine.com</a>.</p>
 </section>
-<section id="en" lang="en" aria-labelledby="heading-en">
+<section id="en" data-l="en" lang="en" aria-labelledby="heading-en">
 <h2 id="heading-en">English</h2>
 <p><strong>Last updated:</strong> December 20, 2026</p>
 <p>Lias is an app to keep track of your cellar (the wines you have) and your history (the wines you have drunk). This policy explains what data we keep, why, and how you can delete it.</p>
@@ -84,5 +93,16 @@
 <p>Jorge, the developer of Lias, is the data controller. For privacy questions, you can email <a href="mailto:support@liaswine.com">support@liaswine.com</a>.</p>
 </section>
   </main>
+  <footer class="foot">
+    <nav class="foot__links" aria-label="Lias">
+      <a href="mailto:support@liaswine.com"><span data-l="es">Support</span><span data-l="en" lang="en">Support</span></a>
+      <a href="/privacy/"><span data-l="es">Privacidad</span><span data-l="en" lang="en">Privacy</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+    <p class="foot__copy">© 2026 Lias</p>
+  </footer>
 </body>
 </html>
