@@ -1,30 +1,138 @@
-* { box-sizing: border-box; }
+/* Lias · colours sampled from the app icon, Fraunces Soft as in the app titles. */
+
+@font-face {
+  font-family: 'Fraunces Soft';
+  src: url('/fonts/FrauncesSoft-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces Soft';
+  src: url('/fonts/FrauncesSoft-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
 
 :root {
-  color-scheme: light;
-  background: #fff;
-  color: #000;
-  font: 1.0625rem/1.65 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --bg: #031a1c;
+  --teal: #0b5b50;
+  --green: #3e9a4b;
+  --lime: #a3d13f;
+  --orange: #f2a63a;
+  --cream: #f3e7c4;
+  --cream-soft: rgb(243 231 196 / 0.68);
+  --rule: rgb(243 231 196 / 0.16);
+
+  --serif: 'Fraunces Soft', Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--cream);
+  font: 1.0625rem/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-body { margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; }
 
-header, main {
-  width: min(100% - 2.5rem, 42rem);
+a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.22em;
+  transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+a:hover { color: var(--lime); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--lime); outline-offset: 0.2em; border-radius: 2px; }
+
+/* The mark */
+.mark { position: relative; display: block; aspect-ratio: 1; }
+.mark canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.mark.no-webgl {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, var(--teal) 0 12%, var(--lime) 24%, var(--orange) 30%, var(--green) 36%,
+      var(--bg) 48%, var(--teal) 58%, var(--green) 66%, var(--lime) 72%, var(--orange) 78%, transparent 92%);
+  filter: blur(8px);
+}
+
+/* Home */
+.home main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 2vh, 1.25rem);
+  padding: var(--gutter);
+  text-align: center;
+}
+.home .mark { width: min(58vmin, 34rem); }
+@media (max-aspect-ratio: 3/4) {
+  .home .mark { width: min(84vw, 34rem); }
+}
+.wordmark {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 11vmin, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.tagline { margin: 0; color: var(--cream-soft); }
+.tagline span { display: block; }
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.25rem var(--gutter);
+  font-size: 0.875rem;
+  color: var(--cream-soft);
+}
+.foot nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+/* Reading pages (privacy) */
+.page-head,
+.page main {
+  width: min(100% - 2 * var(--gutter), 42rem);
   margin-inline: auto;
 }
+.page-head {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.page-head a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.page-head .mark { width: 2.75rem; }
 
-header { padding-block: 1.5rem; border-bottom: 1px solid currentColor; }
-header a { font-size: 1.8rem; font-weight: 700; text-decoration: none; }
-main { padding-block: 2rem 4rem; overflow-wrap: anywhere; }
-h1, h2 { font-weight: 700; line-height: 1.15; }
-h1 { font-size: clamp(2.1rem, 6vw, 3.25rem); margin: 0 0 1.25rem; }
-h1 span { display: block; font-size: .6em; margin-top: .35em; }
-h2 { font-size: 1.75rem; }
-h3 { margin-bottom: .35rem; }
-h3 + p, h3 + ul { margin-top: 0; }
-a { color: inherit; text-underline-offset: .2em; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: .2em; }
-nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
-section { margin-top: 2.5rem; }
-section + section { border-top: 1px solid currentColor; padding-top: 1rem; }
+.page main { padding-block: 2.5rem 4rem; overflow-wrap: anywhere; }
+.page h1,
+.page h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.page h1 { font-size: clamp(2.2rem, 7vw, 3.5rem); margin: 0 0 1.25rem; }
+.page h1 span { display: block; font-size: 0.6em; margin-top: 0.3em; color: var(--cream-soft); }
+.page h2 { font-size: 2rem; margin-bottom: 0.75rem; }
+.page h3 { font-weight: 600; margin: 2rem 0 0.35rem; }
+.page h3 + p,
+.page h3 + ul { margin-top: 0; }
+.page strong { font-weight: 600; }
+.page li + li { margin-top: 0.4rem; }
+.page main > nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.page section { margin-top: 3rem; }
+.page section + section { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
