@@ -1,0 +1,26 @@
+# Preview of a shared wine (#45, ADR-043): liaswine.com/w/<code> answers with a page that carries
+# the wine's Open Graph tags, and /og/... with the 1200×630 image they point to. The rest of
+# liaswine.com is still GitHub Pages. The anon keys are public (the app ships them) but live as
+# secrets anyway: `wrangler secret put SUPABASE_PROD_ANON_KEY` and `SUPABASE_DEV_ANON_KEY`.
+name = "lias-wine-links"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "liaswine.com/w/*", zone_name = "liaswine.com" },
+  { pattern = "liaswine.com/wine/*", zone_name = "liaswine.com" },
+  { pattern = "liaswine.com/beta/w/*", zone_name = "liaswine.com" },
+  { pattern = "liaswine.com/beta/wine/*", zone_name = "liaswine.com" },
+  { pattern = "liaswine.com/og/*", zone_name = "liaswine.com" },
+]
+
+[vars]
+SITE = "https://liaswine.com"
+SUPABASE_PROD_URL = "https://olixbjgqkowuuoggzecu.supabase.co"
+SUPABASE_DEV_URL = "https://kkrmfhmibbvvdckoeibu.supabase.co"
+
+# Fraunces Soft as static fonts, bundled: Satori can't read the site's variable fonts.
+[[rules]]
+type = "Data"
+globs = ["**/*.ttf"]
+fallthrough = false
