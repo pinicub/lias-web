@@ -8,7 +8,7 @@ test('chats get the wine, escaped, and the fixed image', () => {
   assert.ok(html.includes('og:title" content="Clos &quot;A&quot; &amp; &lt;B&gt;"'));
   assert.ok(html.includes('og:description" content="L&#39;Ermita"'));
   assert.ok(html.includes('og:url" content="https://liaswine.com/w/aB3x9Kq"'));
-  assert.ok(html.includes('og:image" content="https://liaswine.com/preview.png?v=2"'));
+  assert.ok(html.includes('og:image" content="https://liaswine.com/preview.png?v=3"'));
 });
 
 test('people go to the home and the page never shows the wine', () => {

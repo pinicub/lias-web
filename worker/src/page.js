@@ -18,7 +18,7 @@ export function previewPage(pathname, wine, site) {
   <meta property="og:url" content="${escape(link)}">
   <meta property="og:title" content="${escape(wine.name)}">
   <meta property="og:description" content="${escape(wine.producer_name)}">
-  <meta property="og:image" content="${escape(site)}/preview.png?v=2">
+  <meta property="og:image" content="${escape(site)}/preview.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Lias">
