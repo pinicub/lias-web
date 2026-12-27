@@ -8,7 +8,7 @@ Sitio público de Lias en [liaswine.com](https://liaswine.com/): la home y la po
 | `privacy/index.html` | Política de privacidad (ES y EN, `data-l` marca cada idioma). La app enlaza a `/privacy/`: no cambies la URL |
 | `404.html` | Página de error de Pages. Los enlaces de un vino (`/w/<código>`, `/beta/w/<código>` y los primeros `/wine/<id>`, #45) abren la app; sin ella los atiende el Worker (abajo), y esta página solo queda de respaldo si el Worker no está |
 | `worker/` | Cloudflare Worker de los enlaces de un vino (ADR-043 y ADR-060 de la app) |
-| `preview.png` | Imagen de 1200×630 de la vista previa de esos enlaces: el icono de la app, igual para todos. Si cambia, sube el `?v=` en `worker/src/page.js`: los chats la guardan |
+| `preview.png` | Imagen de 1200×630 de la vista previa de esos enlaces: las ondas del icono de la app y «Lias», igual para todos. Si cambia, sube el `?v=` en `worker/src/page.js`: los chats la guardan |
 | `.well-known/apple-app-site-association` | Universal Links: `/w/*` (y `/wine/*`) abre la app de prod y `/beta/w/*` (y `/beta/wine/*`) Lias β. `.nojekyll` hace que Pages lo publique |
 | `styles.css` | Colores sacados del icono de la app y tipografía |
 | `site.js` | Idioma: elige ES o EN (por `#es`/`#en`, la última elección o el navegador) y el selector del footer. Sin JavaScript se ven los dos |
