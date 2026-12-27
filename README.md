@@ -10,6 +10,7 @@ Sitio público de Lias en [liaswine.com](https://liaswine.com/): la home y la po
 | `worker/` | Cloudflare Worker de los enlaces de un vino (ADR-043 y ADR-060 de la app) |
 | `preview.png` | Imagen de 1200×630 de la vista previa de esos enlaces: las ondas del icono de la app y «Lias», igual para todos. Si cambia, sube el `?v=` en `worker/src/page.js`: los chats la guardan |
 | `.well-known/apple-app-site-association` | Universal Links: `/w/*` (y `/wine/*`) abre la app de prod y `/beta/w/*` (y `/beta/wine/*`) Lias β. `.nojekyll` hace que Pages lo publique |
+| `.well-known/assetlinks.json` | App Links de Android: deja que la app abra los enlaces de un vino en vez del navegador. Lleva cada paquete (`com.pinicub.wineapp` y `com.pinicub.wineapp.dev`, Lias β) con las huellas SHA-256 de los certificados que lo firman; qué rutas abre cada uno lo dice el manifiesto de la app (`/w/*` y `/wine/*` en prod, `/beta/…` en Lias β). La huella de *Play App Signing* sale de Play Console (*Integridad de la app*) |
 | `styles.css` | Colores sacados del icono de la app y tipografía |
 | `site.js` | Idioma: elige ES o EN (por `#es`/`#en`, la última elección o el navegador) y el selector del footer. Sin JavaScript se ven los dos |
 | `lees.js` | El logo: un shader WebGL con anillos en degradado que se remueven como en el *bâtonnage*. Con *Reduce Motion* se queda quieto |
