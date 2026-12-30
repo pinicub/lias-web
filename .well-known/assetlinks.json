@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.pinicub.wineapp.dev",
+      "sha256_cert_fingerprints": [
+        "E9:F0:EA:D2:AF:AE:37:44:92:12:7E:21:40:11:E9:40:B7:F6:2A:28:64:1F:C0:3E:16:B4:74:2A:D6:FB:EE:16"
+      ]
+    }
+  }
+]
